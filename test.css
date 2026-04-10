@@ -1,0 +1,382 @@
+/* ── BASE ── */
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background-image: url("fondo.jpg");
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* ── NAVBAR ── */
+.logo {
+  width: 45px;
+  height: 45px;
+  margin-right: 10px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #222;
+  padding: 10px 20px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.titulo {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.nav-center {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  padding: 0 20px;
+}
+
+.nav-right {
+  display: flex;
+}
+
+.buscador {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+
+.botton-add {
+  background: #f4c542;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.botton-add:hover {
+  background: #e0b030;
+}
+
+.botton-volver {
+  background: transparent;
+  color: #ccc;
+  border: 1px solid #555;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.botton-volver:hover {
+  background: #444;
+  color: white;
+}
+
+/* ── BARRA DE FILTROS ── */
+#barraFiltros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.filtro-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.filtro-btn.activo {
+  background: #f4c542;
+  color: #222;
+  border-color: #f4c542;
+  font-weight: bold;
+}
+
+.filtro-btn:hover:not(.activo) {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ── ALERTAS ── */
+.alerta-error {
+  background: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 10px 20px;
+  font-size: 14px;
+}
+
+/* ── SIN RESULTADOS ── */
+#sinResultados {
+  text-align: center;
+  padding: 60px 20px;
+  color: #eee;
+  font-size: 16px;
+}
+
+/* ── TABLERO ── */
+#contenedorNotas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  padding: 20px;
+  gap: 25px;
+}
+
+/* ── NOTA POST-IT ── */
+.nota {
+  position: relative;
+  padding: 20px;
+  border-radius: 16px;
+  min-height: 180px;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2deg);
+  overflow: hidden;
+  transition: transform 0.2s;
+  word-break: break-word;
+}
+
+.nota:hover {
+  transform: rotate(0deg) scale(1.02);
+  z-index: 1;
+}
+
+.nota::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 16px;
+  transform: rotate(-1deg);
+  z-index: 0;
+}
+
+.nota::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 90px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  transform: rotate(-10deg);
+  z-index: 0;
+}
+
+.nota * {
+  position: relative;
+  z-index: 1;
+}
+
+.nota strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.nota p {
+  margin: 8px 0 32px;
+  font-size: 14px;
+}
+
+.badge-categoria {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.12);
+  color: #333;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-top: 2px;
+}
+
+.acciones {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+
+.btn-icono {
+  background: rgba(255, 255, 255, 0.55);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 7px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.btn-icono:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Colores de notas */
+.yellow { background: #fff59d; }
+.blue   { background: #81d4fa; }
+.green  { background: #aed581; }
+.pink   { background: #f48fb1; }
+.orange { background: #ffb74d; }
+.purple { background: #ce93d8; }
+
+/* ── VISTA 2: FORMULARIO ── */
+.form-pantalla {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 16px;
+  padding: 32px 36px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.form-pantalla h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+  color: #222;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.campo-grupo label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #444;
+}
+
+.obligatorio {
+  color: #c0392b;
+}
+
+.campo-grupo input,
+.campo-grupo textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  font-family: sans-serif;
+  transition: border-color 0.2s;
+}
+
+.campo-grupo input:focus,
+.campo-grupo textarea:focus {
+  border-color: #f4c542;
+  outline: none;
+}
+
+.error-campo {
+  font-size: 12px;
+  color: #c0392b;
+  min-height: 16px;
+}
+
+/* Paleta de colores */
+.paleta-colores {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-circulo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  display: inline-block;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.color-circulo:hover {
+  transform: scale(1.15);
+}
+
+.color-circulo.activo {
+  border-color: #333;
+  transform: scale(1.2);
+}
+
+/* Botones del formulario */
+.form-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.botton-save {
+  background: #f4c542;
+  padding: 10px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  font-size: 15px;
+}
+
+.botton-save:hover {
+  background: #e0b030;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .nav-center {
+    padding: 0;
+  }
+  .buscador {
+    max-width: 100%;
+  }
+  .nav-right {
+    justify-content: center;
+  }
+  .botton-add,
+  .botton-volver {
+    width: 100%;
+    text-align: center;
+  }
+  .form-pantalla {
+    margin: 16px;
+    padding: 20px;
+  }
+  .form-botones {
+    flex-direction: column;
+  }
+  .botton-save,
+  .botton-volver {
+    width: 100%;
+    text-align: center;
+  }
+}

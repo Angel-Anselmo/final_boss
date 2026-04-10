@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make Notes</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="test.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       VISTA 1 — TABLERO DE NOTAS
+  ══════════════════════════════════════ -->
+  <div id="vistaTablero">
+
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="logo.png" class="logo" alt="Logo">
+        <span class="titulo">Make Notes</span>
+      </div>
+      <div class="nav-center">
+        <input type="text" id="buscador" placeholder="Buscar notas..." class="buscador" oninput="filtrarNotas()">
+      </div>
+      <div class="nav-right">
+        <button class="botton-add" onclick="irACrear()">+ Nueva Nota</button>
+      </div>
+    </nav>
+
+    <div id="barraFiltros">
+      <button class="filtro-btn activo" onclick="setFiltro('', this)">Todas</button>
+      <span id="botonesCategoria"></span>
+    </div>
+
+    <div id="mensajeError" class="alerta-error" style="display:none;"></div>
+    <div id="contenedorNotas"></div>
+    <div id="sinResultados" style="display:none;">No se encontraron notas.</div>
+
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       VISTA 2 — CREAR / EDITAR NOTA
+  ══════════════════════════════════════ -->
+  <div id="vistaFormulario" style="display:none;">
+
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="logo.png" class="logo" alt="Logo">
+        <span class="titulo">Make Notes</span>
+      </div>
+      <div class="nav-center"></div>
+      <div class="nav-right">
+        <button class="botton-volver" onclick="irATablero()">← Volver</button>
+      </div>
+    </nav>
+
+    <div class="form-pantalla">
+      <h2 id="tituloFormulario">Nueva Nota</h2>
+
+      <div class="campo-grupo">
+        <label>Título <span class="obligatorio">*</span></label>
+        <input type="text" id="inputTitulo" placeholder="Escribe el título..." maxlength="60">
+        <span class="error-campo" id="errTitulo"></span>
+      </div>
+
+      <div class="campo-grupo">
+        <label>Contenido</label>
+        <textarea id="inputContenido" placeholder="Escribe tu nota aquí..." rows="5"></textarea>
+      </div>
+
+      <div class="campo-grupo">
+        <label>Categoría</label>
+        <input type="text" id="inputCategoria" placeholder="Ej: trabajo, personal, ideas..." maxlength="30">
+      </div>
+
+      <div class="campo-grupo">
+        <label>Color</label>
+        <div class="paleta-colores">
+          <span class="color-circulo yellow activo" data-color="yellow" onclick="elegirColor(this)"></span>
+          <span class="color-circulo blue"   data-color="blue"   onclick="elegirColor(this)"></span>
+          <span class="color-circulo green"  data-color="green"  onclick="elegirColor(this)"></span>
+          <span class="color-circulo pink"   data-color="pink"   onclick="elegirColor(this)"></span>
+          <span class="color-circulo orange" data-color="orange" onclick="elegirColor(this)"></span>
+          <span class="color-circulo purple" data-color="purple" onclick="elegirColor(this)"></span>
+        </div>
+      </div>
+
+      <div id="errFormulario" class="alerta-error" style="display:none;"></div>
+
+      <div class="form-botones">
+        <button class="botton-volver" onclick="irATablero()">Cancelar</button>
+        <button class="botton-save" onclick="guardarNota()">Guardar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

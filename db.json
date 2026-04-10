@@ -1,0 +1,32 @@
+{
+  "postits": [
+    {
+      "id": 1775659571054,
+      "titulo": "Reunión con el equipo de diseño",
+      "contenido": "Presentar los nuevos wireframes el viernes a las 11am. Llevar propuestas para la interfaz de usuario.",
+      "categoria": "Trabajo",
+      "color": "blue"
+    },
+    {
+      "id": 1775659597962,
+      "titulo": "Comprar regalo de cumpleaños",
+      "contenido": "Buscar algo para mamá. Le gustan los libros de misterio y las plantas suculentas.",
+      "categoria": "Personal",
+      "color": "pink"
+    },
+    {
+      "id": 1775659625889,
+      "titulo": "Examen de JavaScript",
+      "contenido": "Estudiar async/await, fetch API y manipulación del DOM. El examen es el martes 15.",
+      "categoria": "Escuela",
+      "color": "yellow"
+    },
+    {
+      "id": 1775659648997,
+      "titulo": "Nueva app para organizar tareas",
+      "contenido": "Añadir recordatorios, categorías personalizadas, modo oscuro y sincronización con calendario.",
+      "categoria": "Ideas",
+      "color": "green"
+    }
+  ]
+}
